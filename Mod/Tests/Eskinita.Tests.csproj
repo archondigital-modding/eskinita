@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the planner without the game. PlacemakerSource = a checkout of github.com/jackwrichards/placemaker -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <ManagedPath Condition="'$(ManagedPath)' == ''">X:\SteamLibrary\steamapps\common\Cities Skylines II\Cities2_Data\Managed</ManagedPath>
+    <PlacemakerSource Condition="'$(PlacemakerSource)' == ''">..\..\placemaker</PlacemakerSource>
+    <NoWarn>$(NoWarn);CS1591;CS0219;CS0649;CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(PlacemakerSource)\Core\**\*.cs" LinkBase="PlacemakerCore" />
+    <Compile Include="..\Core\**\*.cs" LinkBase="Core" />
+    <Reference Include="Unity.Mathematics"><HintPath>$(ManagedPath)\Unity.Mathematics.dll</HintPath></Reference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
