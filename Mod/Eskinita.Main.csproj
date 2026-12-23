@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>Eskinita.Main</AssemblyName>
     <RootNamespace>Eskinita</RootNamespace>
-    <Version>0.6.1</Version>
+    <Version>0.6.1-beta</Version>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>9.0</LangVersion>
     <OutputType>Library</OutputType>

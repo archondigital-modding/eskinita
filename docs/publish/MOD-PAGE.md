@@ -2,6 +2,8 @@
 
 **Name:** Eskinita
 
+**Version:** 0.6.1-beta
+
 **Short description:** Draw an area and fill it with a dense, Philippine-style informal settlement: packed homes, sari-sari stores and lanes one car wide. Add-on to Placemaker.
 
 **Tags:** Code Mod
@@ -29,7 +31,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - Blocks of 9 to 36 homes, wall to wall, with one to four floors side by side. Or loose shacks with crooked passages between them.
 - Five layouts, from a plain grid to really messy.
 - One-way lanes about 4 m wide and walking alleys of 1.6 m. Fire engines, ambulances and police can get in; other drivers do not use the lanes as shortcuts.
-- Homes that people really live in, with power, water and garbage collection. No zoning needed. Households of one to nine people, about four on average, move in over time.
+- Homes that people really live in, with power, water and garbage collection. No zoning needed. Households of one to nine people, usually three or four, move in over time.
 - Homes on posts over the water, with piers as alleys.
 - Lanes that follow the hills, sari-sari stores and basketball courts.
 
@@ -41,7 +43,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 
 **Good to know**
 
-- Early version. Try it on a copy of your city first.
+- This is a beta. Try it on a copy of your city first.
 - Your save needs this mod, and the houses, to show the settlements. Without them they are missing.
 - Far out over the water the houses are scenery, because the game gives homes no access from a pier. People live up to about 48 m from the last lane on land.
 - A big settlement holds a lot of people: five hectares have room for about 1,000 to 3,000 households. For comparison, the same space holds roughly 1,300 in Baseco and 2,300 in Parola, two real settlements in Manila. Start small.

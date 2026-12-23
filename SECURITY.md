@@ -4,7 +4,7 @@
 
 | Version | Security fixes |
 |---|---|
-| 0.6.x | Yes |
+| 0.6.x (beta) | Yes |
 | Older | No, please update |
 
 ## Report a problem
