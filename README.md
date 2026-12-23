@@ -18,7 +18,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - **Five layouts:** Grid; Grid with slanted cross streets; Grid with a single cross street; Organic; Messy.
 - **Clusters, not single houses:** blocks of 9 to 36 homes, two, three and four floors side by side, that lap over each other's edges, with loose shacks between them.
 - **Or loose shacks:** separate houses at odd angles with crooked passages between them. **Houses stand** switches between wall to wall, loose, or both. People live in all of them; only shacks in the last gaps, where no home reaches a lane, are scenery.
-- **As crowded as the real thing:** five hectares hold about 1,000 (loose) to 3,000 (wall to wall) households, each of three to nine people. They move in over time, as the city attracts them.
+- **As crowded as the real thing:** five hectares have room for about 1,000 (loose) to 3,000 (wall to wall) households. In Manila, the same space holds roughly 1,300 in [Baseco](https://www.philatlas.com/luzon/ncr/manila/barangay-649.html) and 2,300 in [Parola](https://tao-pilipinas.org/files/projectprofiles/peoplesplan/parolacdp.pdf). Households of one to nine people, about four on average like in Baseco, move in over time as the city attracts them.
 - **Homes that work:** residents, power, water, garbage, and access for fire engines, ambulances and police. No zoning needed.
 - **Very narrow one-way lanes**, about 4 m in all, and walking alleys of 1.6 m. Every lane connects to the city, and ordinary drivers do not use them as shortcuts.
 - **Hills:** lanes run along the slope and climb at an angle. Homes stand on posts where it is too steep to level the ground.

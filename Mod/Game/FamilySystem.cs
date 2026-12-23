@@ -1,9 +1,9 @@
-// Eskinita: large families. The game makes households of one to about five people for the whole city; it has no way to ask for
+// Eskinita: families as large as real ones. The game makes households of one to about five people for the whole city; it has no way to ask for
 // others in some buildings. So once a household has moved into one of our homes, its missing relatives are added, the way the
 // game adds a newborn: a citizen entity with its household and the building it is in. The game's own systems do the rest.
 //
-// Nothing extra is stored in the save. After loading, families that are there already count as complete, unless they are smaller
-// than the smallest of ours.
+// Nothing extra is stored in the save. After loading, families of three or more count as complete. Smaller ones get the size that
+// belongs to their first member, which is the same as before: they are finished if they were not, and else left alone.
 using System.Collections.Generic;
 using Colossal.Serialization.Entities;
 using Eskinita.Core;
@@ -74,12 +74,14 @@ namespace Eskinita.Homes
                     var home = homes[i].m_Property;
                     if ((households[i].m_Flags & HouseholdFlags.MovedIn) == 0 || !IsOurs(home)) continue;
                     if (_complete.Contains(all[i])) { _seen.Add(all[i]); continue; }
-                    int now = EntityManager.GetBuffer<HouseholdCitizen>(all[i], true).Length;
-                    if (now == 0) continue;
-                    if (_justLoaded && now >= People.Smallest) { _seen.Add(all[i]); continue; }
+                    var members = EntityManager.GetBuffer<HouseholdCitizen>(all[i], true);
+                    int now = members.Length;
+                    if (now == 0 || !EntityManager.HasComponent<Citizen>(members[0].m_Citizen)) continue;
+                    ushort first = EntityManager.GetComponentData<Citizen>(members[0].m_Citizen).m_PseudoRandom;
+                    if (_justLoaded && now >= People.Settled) { _seen.Add(all[i]); continue; }
                     if (added >= MostAtOnce) continue;   // their turn comes
                     if (!open) { buffer = _barrier.CreateCommandBuffer(); open = true; }
-                    for (int more = People.FamilySize(_random.NextFloat()) - now; more > 0; more--, added++)
+                    for (int more = People.FamilySize(first) - now; more > 0; more--, added++)
                     {
                         int k = _random.NextInt(kinds.Length);
                         var person = buffer.CreateEntity(bodies[k].m_Archetype);

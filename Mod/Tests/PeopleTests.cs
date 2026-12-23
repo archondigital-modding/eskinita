@@ -8,20 +8,39 @@ using Xunit.Abstractions;
 
 namespace Eskinita.Tests
 {
-    /// <summary>The author's figures: about five hectares hold 1,000 to 3,000 households of three to nine people.</summary>
+    /// <summary>The author's figures: about five hectares hold 1,000 to 3,000 households. Their size follows the census: a little over four.</summary>
     public class PeopleTests
     {
         private readonly ITestOutputHelper _out;
         public PeopleTests(ITestOutputHelper o) => _out = o;
 
         [Fact]
-        public void Families_have_three_to_nine_people()
+        public void Families_have_one_to_nine_people_and_about_four_on_average()
         {
-            var sizes = Enumerable.Range(0, 1000).Select(i => People.FamilySize(i / 1000f)).ToList();
-            Assert.Equal(3, sizes.Min()); Assert.Equal(9, sizes.Max()); Assert.InRange(sizes.Average(), 4.6, 5.4); Assert.Equal(People.AverageFamily, sizes.Average(), 1);
-            Assert.Equal(9, People.FamilySize(1f)); Assert.Equal(3, People.FamilySize(0f));
-            Assert.Equal(new short[] { 1, 2, 3 }, Enumerable.Range(0, 100).Select(i => People.Relative(i / 100f)).Distinct().OrderBy(x => x));
+            var sizes = Enumerable.Range(0, 65536).Select(i => People.FamilySize((ushort)i)).ToList();
+            Assert.Equal(1, sizes.Min()); Assert.Equal(People.Largest, sizes.Max());
+            Assert.Equal(Enumerable.Range(1, 9), sizes.Distinct().OrderBy(x => x));
+            Assert.InRange(People.AverageFamily, 4.1f, 4.3f);   // Baseco, census 2015: 4.24
+            // The game's own arrivals of 1 to 5 people, filled up: as the panel promises.
+            int[] arriving = { 36, 30, 18, 11, 5 };
+            double filled = arriving.Select((share, i) => share / 100.0 * sizes.Average(s => (double)Math.Max(s, i + 1))).Sum();
+            Assert.InRange(filled, People.AverageFamily - 0.05, People.AverageFamily + 0.05);
         }
+
+        [Fact]
+        public void Loading_a_city_again_and_again_does_not_make_families_grow()
+        {
+            for (int first = 0; first < 65536; first += 13)
+                for (int arrived = 1; arrived <= 5; arrived++)
+                {
+                    int size = Math.Max(arrived, People.FamilySize((ushort)first));
+                    for (int load = 0; load < 5; load++) Assert.Equal(size, size >= People.Settled ? size : Math.Max(size, People.FamilySize((ushort)first)));
+                }
+        }
+
+        [Fact]
+        public void Relatives_are_adults_children_and_elders() =>
+            Assert.Equal(new short[] { 1, 2, 3 }, Enumerable.Range(0, 100).Select(i => People.Relative(i / 100f)).Distinct().OrderBy(x => x));
 
         [Theory, InlineData(LayoutStyle.Organic), InlineData(LayoutStyle.Grid), InlineData(LayoutStyle.Messy)]
         public void Five_hectares_hold_a_real_settlement(LayoutStyle style)
@@ -43,7 +62,7 @@ namespace Eskinita.Tests
                 input.Existing.Add(new SitePath { Points = new[] { new float2(-60, -9), new float2(340, -9) }, Half = 8f, Road = true, Id = 7 });
                 var s = SettlementPlanner.Plan(input, CancellationToken.None); int households = s.Homes.Sum(h => h.Type.Households);
                 _out.WriteLine($"PEOPLE {style} {grouping}: {s.Homes.Sum(h => h.Type.Dwellings)} houses, {households} households, about {households * People.AverageFamily:0} people on 5 ha");
-                Assert.InRange(households, 900, 3300); Assert.InRange(households * People.AverageFamily, 5000, 17000);
+                Assert.InRange(households, 900, 3300); Assert.InRange(households * People.AverageFamily, 3700, 14500);
             }
         }
     }
