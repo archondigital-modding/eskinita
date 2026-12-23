@@ -2,6 +2,8 @@
 
 **Version 0.6.1-beta** for Cities: Skylines II 1.7 and Placemaker 2.0.3
 
+**[Subscribe on Paradox Mods](https://mods.paradoxplaza.com/mods/173601/Any)**. It needs Placemaker and [Eskinita Slum Assets](https://mods.paradoxplaza.com/mods/173600/Any), which are listed on the page.
+
 An add-on to [Placemaker](https://github.com/jackwrichards/placemaker) for Cities: Skylines II. Select an area, choose **Roads > Informal settlement**, and it is filled with a dense
 settlement modelled on Metro Manila: packed homes, sari-sari stores, very narrow lanes and passages.
 

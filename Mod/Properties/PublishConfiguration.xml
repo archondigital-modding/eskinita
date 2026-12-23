@@ -65,10 +65,11 @@ Made by archondigital. Built on Placemaker by Jack Richards. Optional support fo
 	<ForumLink Value="" />
 	<ModVersion Value="0.6.1-beta" />
 	<GameVersion Value="1.7.*" />
-	<!-- Placemaker. Add Eskinita Slum Assets, 173600, once it is public: Paradox refuses a private one here. -->
+	<!-- Placemaker and Eskinita Slum Assets. -->
 	<Dependency Id="163638" />
+	<Dependency Id="173600" />
 	<ChangeLog Value="First public beta." />
 	<ExternalLink Type="github" Url="https://github.com/archondigital-modding/eskinita" />
-	<!-- Private, Unlisted or Public. Private first: only you can see it. -->
-	<AccessLevel Value="Private" />
+	<!-- Private, Unlisted or Public. -->
+	<AccessLevel Value="Public" />
 </Publish>
