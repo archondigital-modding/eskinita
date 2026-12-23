@@ -7,6 +7,12 @@ settlement modelled on Metro Manila: packed homes, sari-sari stores, very narrow
 
 The houses are a separate download: **[Eskinita Slum Assets](https://github.com/archondigital-modding/eskinita-slum-assets)**. Without them the mod uses small base game homes.
 
+## Why I made this
+
+I wanted to build a city like the sprawling urban centers of Southeast Asia, Metro Manila and Jakarta above all. One with terrible traffic and dense slum areas, where the real challenge is getting modern transit through it.
+
+At first I planned to write my own generator, like the ones for parking lots. Then work got busy, and the project sat on the shelf for a few months. When I came back to it, I found Placemaker, which already lets you mark an area and fill it. There was no point in building that part again, so Eskinita became an add-on to Placemaker, and I could put my time into the settlements themselves.
+
 ## What it does
 
 - **Five layouts:** Grid; Grid with slanted cross streets; Grid with a single cross street; Organic; Messy.
@@ -27,8 +33,8 @@ The houses are a separate download: **[Eskinita Slum Assets](https://github.com/
 
 *Plan from the automated tests. People live in the red and the gold blocks; the pale houses along the piers are scenery.*
 
-**Early version.** Placing settlements on flat ground, and people moving in, is confirmed in the game with Placemaker 2.0.3. Short piers and homes on posts have been seen working too. **Loose shacks, hills and the large pier networks are new and only tested outside the game.**
-Please try it on a copy of your city. A save refers to the homes and lanes this mod creates, so they will be missing if you load it without the mod.
+**Early version.** Seen working in the game with Placemaker 2.0.3: packed settlements on flat ground, homes on posts, large pier networks, and thousands of families moving in. **Hills and loose shacks are new and mostly tested outside the game.**
+Please try it on a copy of your city. A save refers to the homes and lanes this mod creates, and to the houses, so keep both installed: without them they are missing.
 
 ## Install
 

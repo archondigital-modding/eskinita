@@ -1,0 +1,54 @@
+# Text for the mod page
+
+**Name:** Eskinita
+
+**Short description:** Draw an area and fill it with a dense, Philippine-style informal settlement: packed homes, sari-sari stores and lanes one car wide. Add-on to Placemaker.
+
+**Tags:** Code Mod
+
+**Dependencies:** Placemaker
+
+## Long description
+
+*Eskinita* is Filipino for a narrow alley. This mod fills an area with a dense informal settlement like the ones in Metro Manila, and makes it work as part of your city.
+
+**Why I made this**
+
+I wanted to build a city like the sprawling urban centers of Southeast Asia, Metro Manila and Jakarta above all. One with terrible traffic and dense slum areas, where the real challenge is getting modern transit through it.
+
+At first I planned to write my own generator, like the ones for parking lots. Then work got busy, and the project sat on the shelf for a few months. When I came back to it, I found Placemaker, which already lets you mark an area and fill it. There was no point in building that part again, so Eskinita became an add-on to Placemaker, and I could put my time into the settlements themselves.
+
+**How to use**
+
+1. Open Placemaker and select an area.
+2. Choose Roads > Informal settlement, then a preset.
+3. Check the preview and press Build.
+
+**What you get**
+
+- Blocks of 9 to 36 homes, wall to wall, with one to four floors side by side. Or loose shacks with crooked passages between them.
+- Five layouts, from a plain grid to really messy.
+- One-way lanes about 4 m wide and walking alleys of 1.6 m. Fire engines, ambulances and police can get in; other drivers do not use the lanes as shortcuts.
+- Homes that people really live in, with power, water and garbage collection. No zoning needed. Families of three to nine move in over time.
+- Homes on posts over the water, with piers as alleys.
+- Lanes that follow the hills, sari-sari stores and basketball courts.
+
+**What you need**
+
+- Placemaker.
+- The houses from Eskinita Slum Assets. Without them the mod uses small homes from the base game.
+- Optional: RealVision Decals, for dirtier lanes. The mod finds it by itself, and you can switch it off in the settlement's options.
+
+**Good to know**
+
+- Early version. Try it on a copy of your city first.
+- Your save needs this mod, and the houses, to show the settlements. Without them they are missing.
+- Far out over the water the houses are scenery, because the game gives homes no access from a pier. People live up to about 48 m from the last lane on land.
+- A big settlement holds a lot of people: five hectares have room for about 1,000 to 3,000 households. Start small.
+- Want to share a city with people who do not have RealVision? Switch it off before you make the settlement.
+
+If something looks wrong, please report it on GitHub with a screenshot and your Eskinita.log (in the game's Logs folder).
+
+**Credits**
+
+Made by archondigital. Built on Placemaker by Jack Richards. Optional support for RealVision Decals by Miguel Rita, loaded by Extra Assets Importer (AlphaGaming7780). Licensed GPL-3.0. A free fan project, not made or endorsed by Colossal Order or Paradox Interactive.
