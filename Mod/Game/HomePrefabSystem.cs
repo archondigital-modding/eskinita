@@ -38,6 +38,7 @@ namespace Eskinita.Homes
         private int _tick, _seen = -1;
         private readonly Dictionary<string, HomeType> _homes = new Dictionary<string, HomeType>(StringComparer.Ordinal);
         private readonly Dictionary<string, InfillType> _infill = new Dictionary<string, InfillType>(StringComparer.Ordinal);
+        private readonly HashSet<string> _kept = new HashSet<string>(StringComparer.Ordinal);
         private readonly HashSet<string> _failed = new HashSet<string>(StringComparer.Ordinal);
 
         [Preserve]
@@ -123,6 +124,7 @@ namespace Eskinita.Homes
                 Clusters(blocks, zone);
                 Scattered(shacks.Values, blocks, zone);
                 OnPosts(new List<RenderPrefab>(stilts.Values), platform, blocks, zone);
+                KeepForSaves(platform);
 
                 bool themed = false;
                 foreach (var h in _homes.Values) themed |= h.Themed;
@@ -166,15 +168,7 @@ namespace Eskinita.Homes
             if (_infill.ContainsKey(name) || _failed.Contains(name)) return;
             try
             {
-                if (!_prefabs.TryGetPrefab(new PrefabID(nameof(StaticObjectPrefab), name), out _))
-                {
-                    var p = PrefabBase.Create<StaticObjectPrefab>(name);
-                    p.m_Meshes = new[] { new ObjectMeshInfo { m_Mesh = mesh, m_Position = default, m_Rotation = quaternion.identity } };
-                    var placeable = p.AddComponent<PlaceableObject>();
-                    placeable.m_ConstructionCost = 50;
-                    placeable.m_XPReward = 0;
-                    if (!_prefabs.AddPrefab(p)) throw new InvalidOperationException("the game refused the prefab");
-                }
+                RegisterShack(name, mesh);
                 float2 lo = mesh.bounds.min.xz, hi = mesh.bounds.max.xz;
                 _infill[name] = new InfillType { Prefab = name, Size = 2f * math.max(math.abs(lo), math.abs(hi)), Floors = Floors(mesh) };
             }
@@ -183,6 +177,59 @@ namespace Eskinita.Homes
                 _failed.Add(name);
                 Mod.Log.Warn($"Eskinita: '{mesh.name}' is left out: {e.Message}");
             }
+        }
+
+        private void RegisterShack(string name, RenderPrefab mesh)
+        {
+            if (_prefabs.TryGetPrefab(new PrefabID(nameof(StaticObjectPrefab), name), out _)) return;
+            var p = PrefabBase.Create<StaticObjectPrefab>(name);
+            p.m_Meshes = new[] { new ObjectMeshInfo { m_Mesh = mesh, m_Position = default, m_Rotation = quaternion.identity } };
+            var placeable = p.AddComponent<PlaceableObject>();
+            placeable.m_ConstructionCost = 50;
+            placeable.m_XPReward = 0;
+            if (!_prefabs.AddPrefab(p)) throw new InvalidOperationException("the game refused the prefab");
+        }
+
+        /// <summary>
+        /// Before the mixed houses existed, every three-floor house filled gaps, on the ground and on posts. New settlements use only
+        /// some of them, but a city saved then still holds the others: unregistered, they show as checkered boxes.
+        /// </summary>
+        private void KeepForSaves(RenderPrefab platform)
+        {
+            foreach (var mesh in _tall)
+            {
+                string name = InfillPrefix + mesh.name;
+                if (_kept.Contains(name)) continue;
+                try
+                {
+                    RegisterShack(name, mesh);
+                    if (platform == null) continue;   // its posts come with the platform, maybe in a later scan
+                    for (int i = 0; i < Posts.Count; i++)
+                    {
+                        float height = Posts.Height(i);
+                        Register(Posts.Name(name, height), n => HouseOnPosts(n, mesh, platform, height));
+                    }
+                    _kept.Add(name);
+                }
+                catch (Exception e)
+                {
+                    _kept.Add(name);
+                    Mod.Log.Warn($"Eskinita: '{name}' of older saves is left out: {e.Message}");
+                }
+            }
+        }
+
+        private static StaticObjectPrefab HouseOnPosts(string name, RenderPrefab house, RenderPrefab platform, float height)
+        {
+            float3 middle = (house.bounds.min + house.bounds.max) * 0.5f;
+            var p = PrefabBase.Create<StaticObjectPrefab>(name);
+            p.m_Meshes = new[]
+            {
+                new ObjectMeshInfo { m_Mesh = house, m_Position = new float3(-middle.x, height, -middle.z), m_Rotation = quaternion.identity },
+                new ObjectMeshInfo { m_Mesh = platform, m_Position = new float3(0f, height, 0f), m_Rotation = quaternion.identity },
+            };
+            var placeable = p.AddComponent<PlaceableObject>(); placeable.m_ConstructionCost = 60; placeable.m_XPReward = 0;
+            return p;
         }
 
         /// <summary>ExtraAssetsImporter wraps a pack's own names ("... Texture37 - Road Crack ..."): match them as whole words.</summary>
@@ -343,7 +390,7 @@ namespace Eskinita.Homes
         }
 
         /// <summary>What the game shows when one is pointed at.</summary>
-        private static void Name(List<HomeType> homes, List<InfillType> infill, InfillType kerb)
+        private void Name(List<HomeType> homes, List<InfillType> infill, InfillType kerb)
         {
             var names = new Dictionary<string, string>(StringComparer.Ordinal);
             void Put(string prefab, bool stilts, string text)
@@ -353,6 +400,7 @@ namespace Eskinita.Homes
             }
             foreach (var h in homes) Put(h.Prefab, h.Stilts, h.Stilts ? "Homes on posts" : (h.Dwellings > 1 ? $"Informal homes ({h.Dwellings} houses)" : "Informal home") + (h.Store ? " with sari-sari store" : ""));
             foreach (var i in infill) Put(i.Prefab, i.Stilts, "Shack (scenery)");
+            foreach (var k in _kept) { Put(k, false, "Shack (scenery)"); Put(k, true, "Shack (scenery)"); }
             if (kerb != null) names[kerb.Prefab] = "Broken kerb";
             Hookup.Texts.Names(names);
         }
