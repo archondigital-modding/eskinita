@@ -36,9 +36,17 @@ Please try it on a copy of your city. A save refers to the homes and lanes this 
 2. Put `Eskinita.dll` in `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods\Eskinita\`.
 3. Import the houses from [Eskinita Slum Assets](https://github.com/archondigital-modding/eskinita-slum-assets). Homes on posts need the `ESKTubigan` ones.
 
-Only Placemaker is required. **Optional:** [RealVision Decals](https://github.com/MiguelRita/RealVision-Decals), loaded through ExtraAssetsImporter. When it is
-there, the lanes and basketball courts use its worn concrete, oil, dirt and kerb decals; when it is not, the mod picks the game's own decals and surfaces.
-There is nothing to set up: the mod finds it by itself.
+Only Placemaker is required.
+
+### Optional: RealVision Decals
+
+[RealVision Decals](https://github.com/MiguelRita/RealVision-Decals) (on Paradox Mods, loaded through Extra Assets Importer) gives a dirtier look. Everything works without it.
+
+- **Lanes and basketball courts:** the mod finds the pack by itself and uses its worn paving, oil, dirt and kerb decals. Switch this off with **RealVision decals** in the settlement's options.
+- **Houses:** see [Add RealVision](https://github.com/archondigital-modding/eskinita-slum-assets#optional-more-wear-with-realvision) in the asset repository.
+
+**Sharing a city?** A save remembers the decals in it. Made with RealVision, it will miss those decals for people who do not have the pack. For a city you want to
+share, turn **RealVision decals** off before you make the settlement.
 
 Buildings of your own whose name starts with `PH` or `ESK` are used as well.
 

@@ -30,6 +30,8 @@
   "Placemaker.Eskinita.look.road": "Road",
   "Placemaker.Eskinita.wear": "Wear and dirt",
   "Placemaker.Eskinita.wear.Tooltip": "How many cracks, stains, puddles and dirty edges the lanes get.",
+  "Placemaker.Eskinita.realvision": "RealVision decals",
+  "Placemaker.Eskinita.realvision.Tooltip": "Uses the RealVision Decals pack on lanes and courts when you have it; without the pack this does nothing. Turn it off for a city you want to share with people who do not have it.",
   "Placemaker.Eskinita.Issue.NoNarrow": "The narrow roads could not be made in this game version, so 8 m lanes are used.",
   "Placemaker.Eskinita.lane.foot": "Pedestrian",
   "Placemaker.Eskinita.lane.alley": "Alley",

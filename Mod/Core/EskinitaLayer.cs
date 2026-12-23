@@ -42,6 +42,7 @@ namespace Eskinita.Core
             c.Choice("lane", "tight", ControlTier.Essential, "layout", "tight", "narrow", "foot", "alley", "dirt").Tip();
             c.Choice("look", "decals", ControlTier.Essential, "layout", "decals", "road").When("lane=tight|narrow").Tip();
             c.Slider("wear", 60, 0, 100, 5, "%", ControlTier.More, "layout").When("lane=tight|narrow&look=decals").Tip();
+            c.Toggle("realvision", true, ControlTier.More, "layout").Tip();
             c.Slider("pathEvery", 44, 20, 100, 4, "m", ControlTier.More, "layout").Tip();
             c.Slider("linkEvery", 130, 60, 300, 10, "m", ControlTier.More, "layout").Tip();
             c.Slider("angle", 0, -90, 90, 5, "deg", ControlTier.More, "layout").Tip();
@@ -54,7 +55,7 @@ namespace Eskinita.Core
             c.Toggle("lamps", true, ControlTier.More, "layout").Tip();
             c.Slider("trees", 14, 0, 40, 1, "count", ControlTier.More, "layout").Tip();
             c.Toggle("dirtGround", true, ControlTier.More, "layout").Tip();
-            foreach (var id in new[] { "style", "grouping", "look", "wear", "angle", "lane", "secondRow", "linkEvery", "dirtGround", "infill", "slopes", "stilts", "waterDepth" }) c.Fixed(id);
+            foreach (var id in new[] { "style", "grouping", "look", "wear", "realvision", "angle", "lane", "secondRow", "linkEvery", "dirtGround", "infill", "slopes", "stilts", "waterDepth" }) c.Fixed(id);
             c.RandomRange("density", 80, 100);
             c.RandomRange("stores", 5, 20);
         }
@@ -136,7 +137,8 @@ namespace Eskinita.Core
                     : ctx.StraightNet(n.A, n.B, NetRole.Pathway, new AssetRef(thinPath ? NarrowLanes.Footpath : "Pavement Path"));
                 net.StartAttach = n.AttachA; net.EndAttach = n.AttachB;
             }
-            if (bare) Dress(ctx, s, input.LaneWidth, thinPath ? input.PathWidth : 0f, ctx.Raw("wear") / 100f);
+            bool pack = ctx.B("realvision");
+            if (bare) Dress(ctx, s, pack, input.LaneWidth, thinPath ? input.PathWidth : 0f, ctx.Raw("wear") / 100f);
             foreach (var l in s.Lamps) ctx.Object(l.Center, math.atan2(l.Z.x, l.Z.y), ObjectRole.Lamp, new AssetRef(""), 1u, -1, AssetCategories.Lamp);
             if (wantNarrow && narrow == null && homes.Count > 0) ctx.Issue(IssueSeverity.Info, "Placemaker.Eskinita.Issue.NoNarrow");
             int stores = 0, households = 0; uint v = ctx.Seed;
@@ -150,7 +152,7 @@ namespace Eskinita.Core
                 ctx.Object(f.Box.Center, math.atan2(f.Box.Z.x, f.Box.Z.y), ObjectRole.Furniture, new AssetRef(f.Type.Stilts ? Posts.Name(f.Type.Prefab, f.Raise) : f.Type.Prefab), v = Hashing.Mix(v, 0x51Cu), -1, HomePool.InfillCategory);
             foreach (var c in s.Courts)
             {
-                DressCourt(ctx, c, ctx.Raw("wear") / 100f);
+                DressCourt(ctx, c, pack, ctx.Raw("wear") / 100f);
                 ctx.Object(c.Center - c.X * (c.Half.x - 1.2f), math.atan2(c.X.x, c.X.y), ObjectRole.Furniture, new AssetRef(""), 1u, -1, AssetCategories.SportsBasketball);
             }
             foreach (var p in s.Trees)
@@ -183,7 +185,7 @@ namespace Eskinita.Core
         /// puddles, litter). RealVision decals where installed, else whatever the playset has of the same kind. Decals only
         /// colour the ground: homes cover what reaches under them.
         /// </summary>
-        private static void Dress(LayerContext ctx, Settlement s, float width, float path, float wear)
+        private static void Dress(LayerContext ctx, Settlement s, bool pack, float width, float path, float wear)
         {
             var rng = ctx.Rng("lane dressing");
             uint v = ctx.Seed;
@@ -191,7 +193,7 @@ namespace Eskinita.Core
             {
                 p += along * rng.NextFloat(-jitter.x, jitter.x) + Geo.Perp(along) * rng.NextFloat(-jitter.y, jitter.y);
                 var fit = new List<GroundDecal>();
-                foreach (var d in LanePool.Decals) if (d.Kind == kind) fit.Add(d);
+                foreach (var d in Ground(pack)) if (d.Kind == kind) fit.Add(d);
                 var pick = fit.Count > 0 && rng.NextFloat() < 0.85f ? fit[rng.NextInt(fit.Count)] : null;
                 // The long side of a decal is its x axis: lay it along the lane, either way round.
                 float2 z = Geo.Perp(along) * (rng.NextBool() ? 1f : -1f);
@@ -203,7 +205,7 @@ namespace Eskinita.Core
                 if (!n.Road) continue;
                 float length = math.distance(n.A, n.B);
                 float2 t = (n.B - n.A) / length, side = Geo.Perp(t) * (width * 0.5f + 0.15f), end = t * (width * 0.35f);
-                ctx.Surface(new[] { n.A - end - side, n.B + end - side, n.B + end + side, n.A - end + side }, SurfaceRole.Paving, new AssetRef(LanePool.Surface));
+                ctx.Surface(new[] { n.A - end - side, n.B + end - side, n.B + end + side, n.A - end + side }, SurfaceRole.Paving, new AssetRef(pack ? LanePool.Surface : ""));
                 for (float at = rng.NextFloat(0f, 5f); at < length; at += rng.NextFloat(6f, 11f) / math.max(0.25f, wear))
                 {
                     float2 p = n.A + t * at;
@@ -221,7 +223,7 @@ namespace Eskinita.Core
                 if (n.Road || n.Deck || path <= 0f) continue;
                 float length = math.distance(n.A, n.B);
                 float2 t = (n.B - n.A) / length, side = Geo.Perp(t) * (path * 0.5f + 0.1f), end = t * (path * 0.3f);
-                ctx.Surface(new[] { n.A - end - side, n.B + end - side, n.B + end + side, n.A - end + side }, SurfaceRole.Paving, new AssetRef(LanePool.Surface));
+                ctx.Surface(new[] { n.A - end - side, n.B + end - side, n.B + end + side, n.A - end + side }, SurfaceRole.Paving, new AssetRef(pack ? LanePool.Surface : ""));
                 for (float at = rng.NextFloat(0f, 9f); at < length; at += rng.NextFloat(9f, 16f) / math.max(0.25f, wear))
                     ctx.Object(n.A + t * at, rng.NextFloat(0f, 6.28f), ObjectRole.Decal, new AssetRef(""), v = Hashing.Mix(v, 0xDECu), -1, rng.NextBool() ? AssetCategories.DecalCracks : AssetCategories.DecalLitter);
             }
@@ -232,16 +234,16 @@ namespace Eskinita.Core
         }
 
         /// <summary>A court's slab: the lanes' worn concrete by name (an automatic pick can be grass), old patches, cracks, stains, dirt along the edges.</summary>
-        private static void DressCourt(LayerContext ctx, in Box court, float wear)
+        private static void DressCourt(LayerContext ctx, in Box court, bool pack, float wear)
         {
             const float Widest = 10f;   // a longer decal would reach far beyond the slab
             var rng = ctx.Rng("court dressing"); uint v = Hashing.Mix(ctx.Seed, (uint)(court.Center.x * 31f + court.Center.y * 17f));
             float2 middle = court.Center, x = court.X, z = court.Z, half = court.Half;
-            ctx.Surface(new[] { court.Corner(0), court.Corner(1), court.Corner(2), court.Corner(3) }, SurfaceRole.Paving, new AssetRef(LanePool.Surface));
+            ctx.Surface(new[] { court.Corner(0), court.Corner(1), court.Corner(2), court.Corner(3) }, SurfaceRole.Paving, new AssetRef(pack ? LanePool.Surface : ""));
             void Put(float2 at, float yaw, GroundKind kind, string category)
             {
                 var fit = new List<GroundDecal>();
-                foreach (var d in LanePool.Decals) if (d.Kind == kind && d.Length <= Widest) fit.Add(d);
+                foreach (var d in Ground(pack)) if (d.Kind == kind && d.Length <= Widest) fit.Add(d);
                 ctx.Object(at, yaw, ObjectRole.Decal, new AssetRef(fit.Count > 0 ? fit[rng.NextInt(fit.Count)].Prefab : ""), v = Hashing.Mix(v, 0xC0u), -1, category);
             }
             float2 Spot(float inside) => middle + x * rng.NextFloat(-1f, 1f) * (half.x - inside) + z * rng.NextFloat(-1f, 1f) * (half.y - inside);
@@ -252,6 +254,12 @@ namespace Eskinita.Core
             foreach (float side in new[] { 1f, -1f }) Put(middle + z * side * (half.y - 0.6f), side > 0f ? along : along + math.PI, GroundKind.Edge, AssetCategories.DecalDirt);
             for (int i = 0; i < worn; i++) ctx.Object(Spot(0.5f), rng.NextFloat(0f, 6.28f), ObjectRole.Decal, new AssetRef(""), v = Hashing.Mix(v, 0xC2u), -1, AssetCategories.DecalLitter);
         }
+
+        /// <summary>
+        /// The pack's decals, unless the player switched them off: a city without them opens unchanged for people who do not have
+        /// the pack. Placemaker's own picks never take the pack's ground textures, so nothing else has to be filtered.
+        /// </summary>
+        private static IReadOnlyList<GroundDecal> Ground(bool pack) => pack ? LanePool.Decals : Array.Empty<GroundDecal>();
 
         private static float NetWidth(SiteContext site, string id, float fallback) =>
             site?.Assets != null && site.Assets.TryGetValue(id, out var i) && i.NetWidth > 0.5f ? i.NetWidth : fallback;
