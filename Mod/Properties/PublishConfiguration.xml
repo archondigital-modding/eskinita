@@ -40,6 +40,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - Your save needs this mod, and the houses, to show the settlements. Without them they are missing.
 - Far out over the water the houses are scenery, because the game gives homes no access from a pier. People live up to about 48 m from the last lane on land.
 - A big settlement holds a lot of people: five hectares have room for about 1,000 to 3,000 households. For comparison, the same space holds roughly 1,300 in Baseco and 2,300 in Parola, two real settlements in Manila. Start small.
+- The screenshots show the houses with the optional RealVision stains and rust added. Without them the houses look cleaner.
 - Want to share a city with people who do not have RealVision? Switch it off before you make the settlement.
 
 If something looks wrong, please report it on GitHub with a screenshot and your Eskinita.log (in the game's Logs folder).
@@ -53,7 +54,14 @@ The code and texts of this mod were written with AI, using my own agentic AI wor
 Made by archondigital. Built on Placemaker by Jack Richards. Optional support for RealVision Decals by Miguel Rita, loaded by Extra Assets Importer (AlphaGaming7780). Licensed GPL-3.0. A free fan project, not made or endorsed by Colossal Order or Paradox Interactive.
 	</LongDescription>
 	<Thumbnail Value="Properties/Thumbnail.jpg" />
-	<!-- Up to ten, for example: <Screenshot Value="Properties/Screenshots/01.jpg" /> -->
+	<Screenshot Value="Properties/Screenshots/01.jpg" />
+	<Screenshot Value="Properties/Screenshots/02.jpg" />
+	<Screenshot Value="Properties/Screenshots/03.jpg" />
+	<Screenshot Value="Properties/Screenshots/04.jpg" />
+	<Screenshot Value="Properties/Screenshots/05.jpg" />
+	<Screenshot Value="Properties/Screenshots/06.jpg" />
+	<Screenshot Value="Properties/Screenshots/07.jpg" />
+	<Screenshot Value="Properties/Screenshots/08.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="" />
 	<ModVersion Value="0.6.1-beta" />

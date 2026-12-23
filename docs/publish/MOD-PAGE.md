@@ -47,6 +47,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - Your save needs this mod, and the houses, to show the settlements. Without them they are missing.
 - Far out over the water the houses are scenery, because the game gives homes no access from a pier. People live up to about 48 m from the last lane on land.
 - A big settlement holds a lot of people: five hectares have room for about 1,000 to 3,000 households. For comparison, the same space holds roughly 1,300 in Baseco and 2,300 in Parola, two real settlements in Manila. Start small.
+- The screenshots show the houses with the optional RealVision stains and rust added. Without them the houses look cleaner.
 - Want to share a city with people who do not have RealVision? Switch it off before you make the settlement.
 
 If something looks wrong, please report it on GitHub with a screenshot and your Eskinita.log (in the game's Logs folder).
