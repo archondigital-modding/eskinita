@@ -1,6 +1,5 @@
 <Publish>
-	<!-- Empty for the first upload. publish.ps1 writes the number in. -->
-	<ModId Value="" />
+	<ModId Value="173601" />
 	<DisplayName Value="Eskinita" />
 	<ShortDescription Value="Draw an area and fill it with a dense, Philippine-style informal settlement: packed homes, sari-sari stores and lanes one car wide. Add-on to Placemaker." />
 	<!-- The same text as docs/publish/MOD-PAGE.md. No leading spaces. -->
@@ -66,7 +65,7 @@ Made by archondigital. Built on Placemaker by Jack Richards. Optional support fo
 	<ForumLink Value="" />
 	<ModVersion Value="0.6.1-beta" />
 	<GameVersion Value="1.7.*" />
-	<!-- Placemaker. Add Eskinita Slum Assets here once it has a number of its own. -->
+	<!-- Placemaker. Add Eskinita Slum Assets, 173600, once it is public: Paradox refuses a private one here. -->
 	<Dependency Id="163638" />
 	<ChangeLog Value="First public beta." />
 	<ExternalLink Type="github" Url="https://github.com/archondigital-modding/eskinita" />

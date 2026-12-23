@@ -4,6 +4,8 @@
 
 **Version:** 0.6.1-beta
 
+**Paradox Mods number:** 173601
+
 **Short description:** Draw an area and fill it with a dense, Philippine-style informal settlement: packed homes, sari-sari stores and lanes one car wide. Add-on to Placemaker.
 
 **Tags:** Code Mod
