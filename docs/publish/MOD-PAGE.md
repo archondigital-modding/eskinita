@@ -49,6 +49,10 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 
 If something looks wrong, please report it on GitHub with a screenshot and your Eskinita.log (in the game's Logs folder).
 
+**AI disclosure**
+
+The code and texts of this mod were written with AI, using my own agentic AI workflow. I am a developer by profession, and it is the same DevOps and CI/CD workflow I use for my clients. I decide what gets built and test it in the game. The source code is public and has been through a security review, also done with AI tools.
+
 **Credits**
 
 Made by archondigital. Built on Placemaker by Jack Richards. Optional support for RealVision Decals by Miguel Rita, loaded by Extra Assets Importer (AlphaGaming7780). Licensed GPL-3.0. A free fan project, not made or endorsed by Colossal Order or Paradox Interactive.

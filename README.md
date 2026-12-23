@@ -63,6 +63,11 @@ dotnet build Mod/Loader/Eskinita.csproj -c Release -p:ManagedPath=<game>/Cities2
 dotnet test Mod/Tests -p:ManagedPath=<game>/Cities2_Data/Managed -p:PlacemakerSource=<Placemaker source>
 ```
 
+## AI disclosure
+
+The code and texts of this mod were written with AI, using my own agentic AI workflow. I am a developer by profession, and it is the same DevOps and CI/CD workflow I use for my clients. I decide what gets built and test it in the game. The source code has been
+through a security review, also done with AI tools: see [SECURITY.md](SECURITY.md).
+
 ## Licensing
 
 | Part | Terms |
