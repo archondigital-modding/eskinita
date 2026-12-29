@@ -149,7 +149,7 @@ namespace Eskinita.Core
                 if (h.Type.Store) stores++;
             }
             foreach (var f in s.Infill)
-                ctx.Object(f.Box.Center, math.atan2(f.Box.Z.x, f.Box.Z.y), ObjectRole.Furniture, new AssetRef(f.Type.Stilts ? Posts.Name(f.Type.Prefab, f.Raise) : f.Type.Prefab), v = Hashing.Mix(v, 0x51Cu), -1, HomePool.InfillCategory);
+                ctx.Object(f.Type.Wedge ? Wedge.Middle(f.Box) : f.Box.Center, math.atan2(f.Box.Z.x, f.Box.Z.y), ObjectRole.Furniture, new AssetRef(f.Type.Stilts ? Posts.Name(f.Type.Prefab, f.Raise) : f.Type.Prefab), v = Hashing.Mix(v, 0x51Cu), -1, HomePool.InfillCategory);
             foreach (var c in s.Courts)
             {
                 DressCourt(ctx, c, pack, ctx.Raw("wear") / 100f);

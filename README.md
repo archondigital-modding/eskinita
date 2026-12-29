@@ -1,6 +1,6 @@
 # Eskinita (beta)
 
-**Version 0.6.1-beta** for Cities: Skylines II 1.7 and Placemaker 2.0.3
+**Version 0.7.0-beta** for Cities: Skylines II 1.7 and Placemaker 2.0.3
 
 **[Subscribe on Paradox Mods](https://mods.paradoxplaza.com/mods/173601/Any)**. It needs Placemaker and [Eskinita Slum Assets](https://mods.paradoxplaza.com/mods/173600/Any), which are listed on the page.
 
@@ -21,6 +21,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 
 - **Five layouts:** Grid; Grid with slanted cross streets; Grid with a single cross street; Organic; Messy.
 - **Clusters, not single houses:** blocks of 9 to 36 homes, two, three and four floors side by side, that lap over each other's edges, with loose shacks between them.
+- **Corner houses:** where two lanes meet at an angle, or along a slanted edge, a house with a triangular plan stands in the point. A few per settlement, as scenery.
 - **Or loose shacks:** separate houses at odd angles with crooked passages between them. **Houses stand** switches between wall to wall, loose, or both. People live in all of them; only shacks in the last gaps, where no home reaches a lane, are scenery.
 - **As crowded as the real thing:** five hectares have room for about 1,000 (loose) to 3,000 (wall to wall) households. In Manila, the same space holds roughly 1,300 in [Baseco](https://www.philatlas.com/luzon/ncr/manila/barangay-649.html) and 2,300 in [Parola](https://tao-pilipinas.org/files/projectprofiles/peoplesplan/parolacdp.pdf). Households of one to nine people, usually three or four, move in over time as the city attracts them.
 - **Homes that work:** residents, power, water, garbage, and access for fire engines, ambulances and police. No zoning needed.
@@ -37,7 +38,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 
 *Plan from the automated tests. People live in the red and the gold blocks; the pale houses along the piers are scenery.*
 
-**This is a beta.** Seen working in the game with Placemaker 2.0.3: packed settlements on flat ground, homes on posts, large pier networks, and thousands of families moving in. **Hills and loose shacks are new and mostly tested outside the game.**
+**This is a beta.** Seen working in the game with Placemaker 2.0.3: packed settlements on flat ground, homes on posts, large pier networks, and thousands of families moving in. **Hills, loose shacks and corner houses are new and mostly tested outside the game.**
 Please try it on a copy of your city. A save refers to the homes and lanes this mod creates, and to the houses, so keep both installed: without them they are missing.
 
 ## Install

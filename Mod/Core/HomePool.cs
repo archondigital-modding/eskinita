@@ -38,6 +38,8 @@ namespace Eskinita.Core
         public int Floors = 1;
         /// <summary>Stands on posts, like <see cref="HomeType.Stilts"/>.</summary>
         public bool Stilts;
+        /// <summary>Triangular plan, see <see cref="Eskinita.Core.Wedge"/>: only for the corners that no rectangle fits.</summary>
+        public bool Wedge;
     }
 
     /// <summary>

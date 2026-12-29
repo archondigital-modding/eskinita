@@ -31,6 +31,8 @@ namespace Eskinita.Homes
         private const int ScanEvery = 120, MaxStandIns = 16;
 
         private static readonly Regex LotInName = new Regex(@"(?<![0-9])([1-6])x([1-6])(?![0-9])", RegexOptions.CultureInvariant);
+        /// <summary>Houses with a triangular plan: "ESKKanto45_2flr_1x1", "ESKSiksik06_30deg_2flr".</summary>
+        private static readonly Regex WedgeName = new Regex(@"^ESK(Kanto|\w*_[0-9]{2}deg)", RegexOptions.CultureInvariant);
         private static readonly Regex FloorsInName = new Regex(@"([1-9])\s?flr", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
         private PrefabSystem _prefabs;
@@ -101,6 +103,8 @@ namespace Eskinita.Homes
                         else if (p is RenderPrefab r && r.name.StartsWith("ESK", StringComparison.Ordinal) && r.name.IndexOf("_LOD", StringComparison.Ordinal) < 0)
                         {
                             if (r.name.StartsWith("ESKKerb", StringComparison.Ordinal)) AddInfill(r);
+                            // Before the shacks: a wedge in the loose groups would change the groups that saved cities hold.
+                            else if (WedgeName.IsMatch(r.name)) AddWedge(r);
                             else if (r.name.StartsWith(InfillName, StringComparison.Ordinal)) { AddInfill(r); shacks[r.name] = r; }
                             else if (r.name.StartsWith(StiltName, StringComparison.Ordinal)) stilts[r.name] = r;
                             else if (r.name.StartsWith(TallName, StringComparison.Ordinal)) tall[r.name] = r;
@@ -171,6 +175,35 @@ namespace Eskinita.Homes
                 RegisterShack(name, mesh);
                 float2 lo = mesh.bounds.min.xz, hi = mesh.bounds.max.xz;
                 _infill[name] = new InfillType { Prefab = name, Size = 2f * math.max(math.abs(lo), math.abs(hi)), Floors = Floors(mesh) };
+            }
+            catch (Exception e)
+            {
+                _failed.Add(name);
+                Mod.Log.Warn($"Eskinita: '{mesh.name}' is left out: {e.Message}");
+            }
+        }
+
+        /// <summary>
+        /// A house with a triangular plan. Its bounds hang over the lane it stands beside, and the game hides a prop whose bounds meet
+        /// something: it gets a round collision shape that stays inside its walls, and stands on the middle of that circle.
+        /// </summary>
+        private void AddWedge(RenderPrefab mesh)
+        {
+            string name = InfillPrefix + mesh.name;
+            if (_infill.ContainsKey(name) || _failed.Contains(name)) return;
+            try
+            {
+                float3 middle = (mesh.bounds.min + mesh.bounds.max) * 0.5f; float2 size = (mesh.bounds.max - mesh.bounds.min).xz, at = middle.xz + Wedge.Middle(size);
+                if (!_prefabs.TryGetPrefab(new PrefabID(nameof(StaticObjectPrefab), name), out _))
+                {
+                    var p = PrefabBase.Create<StaticObjectPrefab>(name);
+                    p.m_Meshes = new[] { new ObjectMeshInfo { m_Mesh = mesh, m_Position = new float3(-at.x, 0f, -at.y), m_Rotation = quaternion.identity } };
+                    var placeable = p.AddComponent<PlaceableObject>(); placeable.m_ConstructionCost = 50; placeable.m_XPReward = 0;
+                    var shape = p.AddComponent<CollisionVolume>(); float width = 2f * (Wedge.Radius(size) - 0.1f);
+                    shape.m_Size = new float3(width, math.max(1f, mesh.bounds.max.y), width); shape.m_Circular = true; shape.m_PedestrianAvoidance = false;
+                    if (!_prefabs.AddPrefab(p)) throw new InvalidOperationException("the game refused the prefab");
+                }
+                _infill[name] = new InfillType { Prefab = name, Size = size, Floors = Floors(mesh), Wedge = true };
             }
             catch (Exception e)
             {
@@ -403,6 +436,9 @@ namespace Eskinita.Homes
             foreach (var k in _kept) { Put(k, false, "Shack (scenery)"); Put(k, true, "Shack (scenery)"); }
             if (kerb != null) names[kerb.Prefab] = "Broken kerb";
             Hookup.Texts.Names(names);
+            var scenery = new HashSet<string>(StringComparer.Ordinal);   // what GhostSystem may remove once the game has hidden it: never a home
+            foreach (var n in names) if (n.Value == "Shack (scenery)" || n.Value == "Broken kerb") scenery.Add(n.Key);
+            GhostSystem.Scenery = scenery;
         }
 
         private List<RenderPrefab> _tall = new List<RenderPrefab>();

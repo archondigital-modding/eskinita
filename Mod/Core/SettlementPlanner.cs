@@ -204,6 +204,7 @@ namespace Eskinita.Core
             if (w.Shore) Piers(w);
             Lamps(w);
             stop.ThrowIfCancellationRequested();
+            Corners(w);
             Infill(w);
             if (w.Shore) AlongPiers(w);
             if (w.Shore || w.Hilly) OnPosts(w);
@@ -1382,13 +1383,118 @@ namespace Eskinita.Core
         }
 
         /// <summary>
+        /// Houses with a triangular plan in the corners between lanes that meet at an angle and along a slanted outline, before the shacks take the ground. Each
+        /// has one wall along a lane, a house or the outline and a second one close to another, and stands only where its whole rectangle would not fit.
+        /// </summary>
+        private static void Corners(Work w)
+        {
+            var types = new List<InfillType>(); foreach (var i in w.In.Infill) if (i.Wedge && i.Floors <= w.In.MaxFloors) types.Add(i);
+            if (types.Count == 0 || w.In.Density < 0.5f) return;
+            types.Sort((a, b) => (b.Size.x * b.Size.y).CompareTo(a.Size.x * a.Size.y));
+            // Its own dice: the rest of the plan stays as it is without these houses.
+            var rng = new Random(math.max(1u, w.In.Seed * 0x9E3779B1u ^ 0xC04Eu)); rng.NextUInt();
+            float2 lo = w.In.Ring[0], hi = lo;
+            foreach (var p in w.In.Ring) { lo = math.min(lo, p); hi = math.max(hi, p); }
+            const float Step = 1f, Twins = 12f;   // the same house twice side by side looks copied
+            foreach (var type in types)
+            {
+                int count = 0; float room = Wedge.Radius(type.Size) * 0.8f;
+                for (float x = lo.x; x <= hi.x; x += Step)
+                    for (float y = lo.y; y <= hi.y; y += Step)
+                    {
+                        if ((count++ & 255) == 0) w.Stop.ThrowIfCancellationRequested();
+                        var p = new float2(x, y);
+                        if (!Geo.Inside(p, w.In.Ring) || !Free(w, p, room) || !Corner(w, type, p, out Box box)) continue;
+                        if (rng.NextFloat() > 0.35f + 0.65f * w.In.Density) continue;
+                        bool twin = false; foreach (var o in w.Out.Infill) if (o.Type == type && math.distancesq(o.Box.Center, box.Center) < Twins * Twins) { twin = true; break; }
+                        if (twin) continue;
+                        const int Slices = 6;
+                        for (int i = 0; i < Slices; i++) w.AddBox(Wedge.Slice(box, i, Slices));
+                        w.Out.Infill.Add(new PlacedInfill { Type = type, Box = box });
+                    }
+            }
+        }
+
+        /// <summary>The best way to stand a wedge around a point: against each wall and lane beside it, with each of its three sides.</summary>
+        private static bool Corner(Work w, InfillType type, float2 p, out Box best)
+        {
+            const float Gap = 0.1f, Snug = 0.7f;
+            best = default; float most = 0f;
+            float2 half = type.Size * 0.5f, middle = Wedge.Middle(type.Size); float radius = Wedge.Radius(type.Size), look = radius + 3f;
+            // Sides to stand against: which way they are, and how far. Lanes first, they are where the doors belong.
+            var sides = new List<(float2 to, float far, bool lane)>();
+            foreach (int i in w.Near(w.SegGrid, p - look, p + look))
+            {
+                var g = w.Segs[i]; float d = Geo.SegDist(p, g.a, g.b, out float t); float far = d - g.half;
+                if (far > look || far <= 0f || t <= 0f || t >= 1f) continue;
+                sides.Add((math.normalize(g.a + (g.b - g.a) * t - p), far, true));
+            }
+            foreach (int i in w.Near(w.BoxGrid, p - look, p + look))
+            {
+                var b = w.Boxes[i]; float2 d = b.Center - p, at = new float2(math.dot(d, b.X), math.dot(d, b.Z));
+                if (math.abs(at.y) < b.Half.y && math.abs(at.x) - b.Half.x is float fx && fx > 0f && fx < look) sides.Add((b.X * math.sign(at.x), fx, false));
+                if (math.abs(at.x) < b.Half.x && math.abs(at.y) - b.Half.y is float fz && fz > 0f && fz < look) sides.Add((b.Z * math.sign(at.y), fz, false));
+            }
+            for (int i = 0, j = w.In.Ring.Length - 1; i < w.In.Ring.Length; j = i++)
+            {
+                float d = Geo.SegDist(p, w.In.Ring[j], w.In.Ring[i], out float t);
+                if (d < look && d > 0.01f && t > 0f && t < 1f) sides.Add(((w.In.Ring[j] + (w.In.Ring[i] - w.In.Ring[j]) * t - p) / d, d, false));
+            }
+            // Outward normal of the long wall, across and along the front.
+            float2 slope = math.normalize(new float2(-type.Size.y, -type.Size.x));
+            foreach (var s in sides)
+                for (int wall = 0; wall < 3; wall++)
+                {
+                    float2 n = wall == 0 ? new float2(0f, 1f) : wall == 1 ? new float2(1f, 0f) : slope;
+                    // Turn the wedge so that this wall looks at the side: n.x * X + n.y * Z = to, with X = (Z.y, -Z.x).
+                    float2 z = new float2(n.y * s.to.x - n.x * s.to.y, n.x * s.to.x + n.y * s.to.y);
+                    float2 xAxis = new float2(z.y, -z.x), stand = p + s.to * (s.far - radius - Gap), along = Geo.Perp(s.to);
+                    for (int k = 0; k < 7; k++)
+                    {
+                        float2 at = stand + along * ((k + 1) / 2 * (k % 2 == 0 ? 0.5f : -0.5f));
+                        var box = Box.Of(at - xAxis * middle.x - z * middle.y, z, half);
+                        if (!Stands(w, box) || Clear(w, box)) continue;
+                        float close = 0f; var tri = Wedge.Of(box);
+                        for (int e = 0; e < 3; e++)
+                        {
+                            float2 a = tri.Point(e), b = tri.Point((e + 1) % 3), o = math.normalize(Geo.Perp(b - a)), m = (a + b) * 0.5f;
+                            if (math.dot(o, Wedge.Middle(box) - m) > 0f) o = -o;
+                            float2 beside = m + o * Snug;
+                            if (!Geo.Inside(beside, w.In.Ring) || !Free(w, beside, 0f)) close += 1f;
+                        }
+                        if (close < 2f) continue;
+                        float score = close + (s.lane ? wall == 0 ? 0.9f : wall == 2 ? 0.5f : 0.2f : 0f) - 0.02f * k;
+                        if (score > most) { most = score; best = box; }
+                    }
+                }
+            return most > 0f;
+        }
+
+        /// <summary>Like <see cref="Clear"/>, for the triangle in the rectangle.</summary>
+        private static bool Stands(Work w, in Box box)
+        {
+            var tri = Wedge.Of(box); float lo = float.MaxValue, hi = float.MinValue;
+            for (int i = 0; i < 3; i++)
+            {
+                float2 c = tri.Point(i);
+                if (!Geo.Inside(c, w.In.Ring) || w.In.Water(c) > Wet) return false;
+                float h = w.In.Height(c); lo = math.min(lo, h); hi = math.max(hi, h);
+            }
+            if (hi - lo > 1.2f) return false;
+            foreach (int i in w.Near(w.BoxGrid, box.Center - box.Radius, box.Center + box.Radius)) if (tri.Overlaps(w.Boxes[i])) return false;
+            foreach (int i in w.Near(w.SegGrid, box.Center - box.Radius, box.Center + box.Radius))
+            { var g = w.Segs[i]; if (tri.Distance(g.a, g.b) < g.half + 0.06f) return false; }
+            return true;
+        }
+
+        /// <summary>
         /// Small shacks in the ground no working home can use (out of a road's reach, or narrower than a lot). They are scenery:
         /// no lot, no residents, any angle. The passages that stay open between them are as narrow and crooked as real ones.
         /// </summary>
         private static void Infill(Work w)
         {
             if (w.In.Infill.Count == 0 || w.In.Density < 0.5f) return;
-            var sizes = new List<InfillType>(); foreach (var i in w.In.Infill) if (!i.Stilts && i.Floors <= w.In.MaxFloors) sizes.Add(i);
+            var sizes = new List<InfillType>(); foreach (var i in w.In.Infill) if (!i.Stilts && !i.Wedge && i.Floors <= w.In.MaxFloors) sizes.Add(i);
             if (sizes.Count == 0) return;
             sizes.Sort((a, b) => (b.Size.x * b.Size.y).CompareTo(a.Size.x * a.Size.y));
             float2 lo = w.In.Ring[0], hi = lo;

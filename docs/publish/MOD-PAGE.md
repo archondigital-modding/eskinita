@@ -2,7 +2,7 @@
 
 **Name:** Eskinita
 
-**Version:** 0.6.1-beta
+**Version:** 0.7.0-beta
 
 **Paradox Mods number:** 173601
 
@@ -34,6 +34,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - Five layouts, from a plain grid to really messy.
 - One-way lanes about 4 m wide and walking alleys of 1.6 m. Fire engines, ambulances and police can get in; other drivers do not use the lanes as shortcuts.
 - Homes that people really live in, with power, water and garbage collection. No zoning needed. Households of one to nine people, usually three or four, move in over time.
+- Corner houses with a triangular plan, where two lanes meet at an angle.
 - Homes on posts over the water, with piers as alleys.
 - Lanes that follow the hills, sari-sari stores and basketball courts.
 

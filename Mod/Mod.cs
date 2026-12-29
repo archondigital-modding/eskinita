@@ -19,6 +19,7 @@ namespace Eskinita
             // get an archetype. Runs in every city, so saves with our homes always find them.
             Try("homes", () => updateSystem.UpdateBefore<Homes.HomePrefabSystem, Game.Prefabs.PrefabInitializeSystem>(SystemUpdatePhase.PrefabUpdate));
             Try("families", () => updateSystem.UpdateAt<Homes.FamilySystem>(SystemUpdatePhase.GameSimulation));
+            Try("hidden shacks", () => updateSystem.UpdateAt<Homes.GhostSystem>(SystemUpdatePhase.GameSimulation));
             Try("texts", Hookup.Texts.Register);
             Try("Placemaker", Hookup.PlacemakerLink.Install);
         }

@@ -24,6 +24,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 - Five layouts, from a plain grid to really messy.
 - One-way lanes about 4 m wide and walking alleys of 1.6 m. Fire engines, ambulances and police can get in; other drivers do not use the lanes as shortcuts.
 - Homes that people really live in, with power, water and garbage collection. No zoning needed. Households of one to nine people, usually three or four, move in over time.
+- Corner houses with a triangular plan, where two lanes meet at an angle.
 - Homes on posts over the water, with piers as alleys.
 - Lanes that follow the hills, sari-sari stores and basketball courts.
 
@@ -63,12 +64,12 @@ Made by archondigital. Built on Placemaker by Jack Richards. Optional support fo
 	<Screenshot Value="Properties/Screenshots/08.jpg" />
 	<Tag Value="Code Mod" />
 	<ForumLink Value="" />
-	<ModVersion Value="0.6.1-beta" />
+	<ModVersion Value="0.7.0-beta" />
 	<GameVersion Value="1.7.*" />
 	<!-- Placemaker and Eskinita Slum Assets. -->
 	<Dependency Id="163638" />
 	<Dependency Id="173600" />
-	<ChangeLog Value="First public beta." />
+	<ChangeLog Value="New: corner houses with a triangular plan, where two lanes meet at an angle or along a slanted edge. They need Eskinita Slum Assets 0.7.0-beta. Settlements in saved cities stay as they are." />
 	<ExternalLink Type="github" Url="https://github.com/archondigital-modding/eskinita" />
 	<!-- Private, Unlisted or Public. -->
 	<AccessLevel Value="Public" />
