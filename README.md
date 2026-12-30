@@ -1,6 +1,6 @@
 # Eskinita (beta)
 
-**Version 0.7.0-beta** for Cities: Skylines II 1.7 and Placemaker 2.0.3
+**Version 0.7.0-beta** for Cities: Skylines II 1.7 and Placemaker 2.0.3 ([what is new](CHANGELOG.md))
 
 **[Subscribe on Paradox Mods](https://mods.paradoxplaza.com/mods/173601/Any)**. It needs Placemaker and [Eskinita Slum Assets](https://mods.paradoxplaza.com/mods/173600/Any), which are listed on the page.
 
@@ -38,7 +38,7 @@ At first I planned to write my own generator, like the ones for parking lots. Th
 
 *Plan from the automated tests. People live in the red and the gold blocks; the pale houses along the piers are scenery.*
 
-**This is a beta.** Seen working in the game with Placemaker 2.0.3: packed settlements on flat ground, homes on posts, large pier networks, and thousands of families moving in. **Hills, loose shacks and corner houses are new and mostly tested outside the game.**
+**This is a beta.** Seen working in the game with Placemaker 2.0.3: packed settlements on flat ground, homes on posts, large pier networks, corner houses, and thousands of families moving in. **Hills and loose shacks are mostly tested outside the game.**
 Please try it on a copy of your city. A save refers to the homes and lanes this mod creates, and to the houses, so keep both installed: without them they are missing.
 
 ## Install

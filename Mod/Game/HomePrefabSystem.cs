@@ -31,7 +31,7 @@ namespace Eskinita.Homes
         private const int ScanEvery = 120, MaxStandIns = 16;
 
         private static readonly Regex LotInName = new Regex(@"(?<![0-9])([1-6])x([1-6])(?![0-9])", RegexOptions.CultureInvariant);
-        /// <summary>Houses with a triangular plan: "ESKKanto45_2flr_1x1", "ESKSiksik06_30deg_2flr".</summary>
+        /// <summary>Houses with a triangular plan: "ESKKanto45_2flr_1x1", "ESKSiksik06_30deg_2flr". The game reads these names inside the model files; the files are called ESKKanto01 and ESKKanto02.</summary>
         private static readonly Regex WedgeName = new Regex(@"^ESK(Kanto|\w*_[0-9]{2}deg)", RegexOptions.CultureInvariant);
         private static readonly Regex FloorsInName = new Regex(@"([1-9])\s?flr", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 

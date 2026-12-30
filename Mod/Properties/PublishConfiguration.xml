@@ -69,7 +69,7 @@ Made by archondigital. Built on Placemaker by Jack Richards. Optional support fo
 	<!-- Placemaker and Eskinita Slum Assets. -->
 	<Dependency Id="163638" />
 	<Dependency Id="173600" />
-	<ChangeLog Value="New: corner houses with a triangular plan, where two lanes meet at an angle or along a slanted edge. They need Eskinita Slum Assets 0.7.0-beta. Settlements in saved cities stay as they are." />
+	<ChangeLog Value="New: corner houses with a triangular plan, where two lanes meet at an angle or along a slanted edge. They need Eskinita Slum Assets 0.7.0-beta. Fixed: shacks no longer reappear on land you have cleared. Lanes and homes in saved cities stay as they are." />
 	<ExternalLink Type="github" Url="https://github.com/archondigital-modding/eskinita" />
 	<!-- Private, Unlisted or Public. -->
 	<AccessLevel Value="Public" />

@@ -12,6 +12,10 @@
 
 **Dependencies:** Placemaker
 
+## Changelog for this version
+
+New: corner houses with a triangular plan, where two lanes meet at an angle or along a slanted edge. They need Eskinita Slum Assets 0.7.0-beta. Fixed: shacks no longer reappear on land you have cleared. Lanes and homes in saved cities stay as they are.
+
 ## Long description
 
 *Eskinita* is Filipino for a narrow alley. This mod fills an area with a dense informal settlement like the ones in Metro Manila, and makes it work as part of your city.
