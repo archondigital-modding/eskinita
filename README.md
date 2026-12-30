@@ -7,7 +7,9 @@
 An add-on to [Placemaker](https://github.com/jackwrichards/placemaker) for Cities: Skylines II. Select an area, choose **Roads > Informal settlement**, and it is filled with a dense
 settlement modelled on Metro Manila: packed homes, sari-sari stores, very narrow lanes and passages.
 
-![A generated settlement](docs/settlement.jpg)
+![A settlement in the game, with a power plant behind it](docs/in-game.jpg)
+
+*In the game, version 0.6.1-beta, with the optional RealVision stains and rust on the houses. The houses have new textures since 0.7.0-beta.*
 
 The houses are a separate download: **[Eskinita Slum Assets](https://github.com/archondigital-modding/eskinita-slum-assets)**. Without them the mod uses small base game homes.
 
